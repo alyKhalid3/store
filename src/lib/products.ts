@@ -22,8 +22,7 @@ export type Product = {
   includes: string[];
   requirements: string[];
   forWho: string[];
-  notFor: string[];
-  install: string[];
+  runsOn: string[];
   video?: { src: string; poster: string; caption: string };
   demo?: DemoLine[];
   /** Message pre-filled in WhatsApp when the visitor presses Buy. */
@@ -87,7 +86,7 @@ export const products: Product[] = [
     ],
     includes: [
       "ملف السكيل (SKILL.md) بكل قواعد الستايلات",
-      "4 مشاريع Remotion جاهزة للستايلات الخمسة",
+      "مشاريع جاهزة للستايلات الأساسية، تبني عليها أي ستايل جديد",
       "أدوات: تفريغ الكلام، الستوري بورد، فحص النعومة، قص الصور، فصل المتحدث",
       "خطوط (رخصة OFL) و20 صورة مقصوصة جاهزة",
       "مكتبة مؤثرات صوتية مجانية الحقوق (CC0)",
@@ -104,20 +103,9 @@ export const products: Product[] = [
       "المونتيرين اللي عايزين يسلّموا شغل أسرع لعملائهم",
       "أي حد عنده كليب أو فويس أوفر وعايز فيديو موشن جرافيك نظيف",
     ],
-    notFor: [
-      "اللي عايز يعدّل على تايم لاين بريمير أو كاب كات. الناتج مشروع Remotion (كود)",
-      "الأجهزة الضعيفة جدًا: الستايل E ثقيل في الرندر (ريل 33 ثانية حوالي ساعتين على 4 أنوية)",
-    ],
-    install: [
-      "# فك الملف في فولدر السكيلز",
-      "unzip video-editing.zip -d ~/.claude/skills/            # macOS / Linux",
-      "tar -xf video-editing.zip -C $HOME\\.claude\\skills     # Windows PowerShell",
-      "",
-      "# التجهيز مرة واحدة",
-      "bash ~/.claude/skills/video-editing/setup.sh",
-      "",
-      "# بعدها في Claude Code:",
-      "اعملي ريل من الكليب ده بالسكيل",
+    runsOn: [
+      "Remotion: فيديو جاهز بالرندر مباشرة",
+      "After Effects",
     ],
     video: {
       src: "/demo/video-skill-montage.mp4",

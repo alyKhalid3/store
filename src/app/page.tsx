@@ -7,7 +7,7 @@ const [p] = products;
 
 const steps = [
   ["تفهم الفيديو", "تقرأ الكليب أو الفويس والسكربت، وتطلع توقيت كل كلمة، وتحدد النبرة والجمهور."],
-  ["تختار الستايل", "من الخمس ستايلات، وتختار الألوان المناسبة لهويتك. من غير ما تسألك."],
+  ["تختار الستايل", "من الستايلات الجاهزة أو تعملك ستايل جديد على هويتك، وتختار الألوان المناسبة. من غير ما تسألك."],
   ["ستوري بورد تراجعه", "صورة لكل مشهد ولكل انتقال، بالكلام والصور والصوت. مفيش مونتاج قبل موافقتك."],
   ["تبني وتفحص", "تبني الفيديو، وتفحص نعومة الحركة والانتقالات والنصوص والصوت قبل ما تسلّمه."],
 ];
@@ -71,8 +71,8 @@ export default function Home() {
 
             <ul className="mt-8 grid max-w-md grid-cols-3 gap-4 text-sm">
               <li>
-                <p className="font-display text-2xl font-bold">5</p>
-                <p className="text-ink-soft">ستايلات جاهزة</p>
+                <p className="font-display text-2xl font-bold" dir="ltr">+5</p>
+                <p className="text-ink-soft">ستايلات وأكتر</p>
               </li>
               <li>
                 <p className="font-display text-2xl font-bold">عربي</p>
@@ -96,9 +96,9 @@ export default function Home() {
       {/* The five styles, with real contact sheets */}
       <section id="styles" className="scroll-mt-16">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">5 ستايلات جاهزة، والسكيل تختار الأنسب</h2>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">ستايلات جاهزة، وتقدر تعمل غيرها كتير</h2>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            كل ستايل اتبنى واتراجع لحد ما بقى ناعم ونظيف. دي لقطات من الفيديوهات الحقيقية.
+            دي أمثلة من الستايلات الجاهزة، لقطات من فيديوهات حقيقية. السكيل مش محصورة فيها: اطلب أي ستايل أو هوية وهي تبنيه بنفس النعومة.
           </p>
           <div className="mt-10 space-y-8">
             {p.styles.map((s) => (
@@ -189,17 +189,12 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="font-display text-xl font-bold">مش مناسبة لو</h3>
+              <h3 className="font-display text-xl font-bold">تشتغل على</h3>
               <ul className="mt-3 space-y-2 text-ink-soft">
-                {p.notFor.map((r) => <li key={r}>✕ {r}</li>)}
+                {p.runsOn.map((r) => <li key={r}>✓ {r}</li>)}
               </ul>
             </div>
           </div>
-
-          <h3 className="mt-12 font-display text-xl font-bold">التركيب بعد الشراء</h3>
-          <pre className="mt-4 overflow-x-auto rounded-xl bg-term p-5 text-left font-mono text-[13.5px] leading-7 text-[#dbe6f3]" dir="ltr">
-            {p.install.join("\n")}
-          </pre>
         </div>
       </section>
 
