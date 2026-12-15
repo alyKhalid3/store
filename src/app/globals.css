@@ -23,8 +23,8 @@
   --color-amber-deep: var(--amber-deep);
   --color-term: var(--term);
   --color-term-line: var(--term-line);
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plex-ar), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-ar), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
@@ -37,7 +37,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.75;
 }
 
 /* Blueprint grid used once, behind the hero */

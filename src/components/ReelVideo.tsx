@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Props = { src: string; poster: string; label: string; className?: string };
+type Props = { src: string; poster: string; label: string; className?: string; sound?: boolean };
 
-/** A 9:16 product video in a phone-like frame. Plays muted on loop; one tap for sound. */
-export function ReelVideo({ src, poster, label, className = "" }: Props) {
+/** A 9:16 product video in a phone-like frame. Plays muted on loop; one tap for sound (when the video has sound). */
+export function ReelVideo({ src, poster, label, className = "", sound = true }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
@@ -47,14 +47,16 @@ export function ReelVideo({ src, poster, label, className = "" }: Props) {
           controls={false}
         />
       </div>
+      {sound && (
       <button
         type="button"
         onClick={toggleSound}
-        className="absolute bottom-4 right-4 rounded-full bg-ink/85 px-3.5 py-1.5 text-sm font-medium text-white backdrop-blur hover:bg-ink"
+        className="absolute bottom-4 end-4 rounded-full bg-ink/85 px-3.5 py-1.5 text-sm font-medium text-white backdrop-blur hover:bg-ink"
         aria-pressed={!muted}
       >
-        {muted ? "Sound on" : "Mute"}
+        {muted ? "شغّل الصوت" : "اكتم الصوت"}
       </button>
+      )}
     </div>
   );
 }

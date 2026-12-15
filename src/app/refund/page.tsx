@@ -1,19 +1,18 @@
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
-export const metadata = { title: "Refund policy" };
+export const metadata = { title: "سياسة الاسترجاع" };
 
 export default function Refund() {
   return (
     <article className="mx-auto max-w-3xl px-6 py-16 leading-relaxed">
-      <h1 className="font-display text-4xl font-semibold tracking-tight">Refund policy</h1>
-      <p className="mt-2 text-sm text-ink-soft">Template — review and adapt before launch.</p>
-      <p className="mt-6 text-ink-soft">
-        Products are digital downloads, so sales are final once the file has been delivered.
-      </p>
+      <h1 className="font-display text-4xl font-bold">سياسة الاسترجاع</h1>
+      <p className="mt-6 text-ink-soft">السكيل منتج رقمي، فالبيع نهائي بعد ما يوصلك الملف.</p>
       <p className="mt-4 text-ink-soft">
-        If your download is broken, missing files, or the product doesn&apos;t match its description, email{" "}
-        {site.contactEmail} with your order reference. I&apos;ll fix it or send you a new file, and if I can&apos;t, I&apos;ll
-        refund you to your original payment method. A refunded order loses access to its download.
+        لو الملف فيه مشكلة، أو ناقص ملفات، أو مش مطابق للوصف في الصفحة، كلمني على{" "}
+        <a className="underline" href={whatsappLink("السلام عليكم، عندي مشكلة في ملف سكيل المونتاج")} target="_blank" rel="noopener noreferrer">
+          واتساب <span dir="ltr">{site.whatsappDisplay}</span>
+        </a>
+        . هصلّح المشكلة أو أبعتلك ملف جديد، ولو ماقدرتش، هرجّعلك فلوسك.
       </p>
     </article>
   );

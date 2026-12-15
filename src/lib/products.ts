@@ -1,14 +1,4 @@
-// Product catalog. Each product maps to a product you create in the Polar dashboard.
-//
-// 1. Create the product in Polar (Products → New), one-time price in USD.
-// 2. Attach a Benefit for delivery:
-//      - "File Downloads"           → buyer downloads the .skill file (used for single skills)
-//      - "GitHub Repository Access" → buyer is invited to the private plugin marketplace repo
-//      - "License Keys"             → buyer gets a key a paid MCP server can validate
-// 3. Copy the Polar product ID into `polarProductId` below.
-//
-// The Buy button uses the provider set in `site.checkout`. A product without a link
-// for that provider shows "Coming soon".
+// Product catalog. Orders are taken on WhatsApp (see site.ts).
 // Every claim here must be true of the shipped product. No invented numbers, reviews or urgency.
 
 export type DemoLine =
@@ -16,82 +6,125 @@ export type DemoLine =
   | { kind: "step"; text: string } // what the skill is doing
   | { kind: "out"; text: string }; // the result
 
+export type Style = { key: string; name: string; kind: string; use: string; image: string };
+
 export type Product = {
   slug: string;
   name: string;
-  short: string; // one line: the outcome
-  description: string;
+  nameEn: string;
+  short: string;
   priceUsd: number;
-  type: "Skill" | "Plugin" | "Skill pack" | "MCP server";
+  /** The normal price, shown struck through while the offer runs. */
+  regularPriceUsd: number;
+  type: string;
+  styles: Style[];
   features: string[];
   includes: string[];
   requirements: string[];
   forWho: string[];
   notFor: string[];
   install: string[];
-  /** Real output made with the product. Preferred over a terminal demo. */
   video?: { src: string; poster: string; caption: string };
   demo?: DemoLine[];
-  polarProductId: string;
-  /** Gumroad product link (https://<you>.gumroad.com/l/<slug>). Used when site.checkout is "gumroad". */
-  gumroadUrl?: string;
+  /** Message pre-filled in WhatsApp when the visitor presses Buy. */
+  orderMessage: string;
 };
 
 export const products: Product[] = [
   {
-    slug: "smooth-intro-reel",
-    name: "Smooth Intro Reel",
-    short: "Tell Claude who you are. Get a smooth 9:16 motion-graphics intro reel, rendered from code.",
-    description:
-      "A Claude skill that builds a 10.6-second “who am I” reel for Instagram, TikTok or Shorts in your own brand: your colours, font, name, roles, handle and silhouette. It ships a complete Remotion project with the motion already tuned, so Claude only has to change your identity and story, not reinvent the animation. The reel on this page was made with it.",
-    priceUsd: 4,
-    type: "Skill",
+    slug: "video-editing",
+    name: "سكيل المونتاج",
+    nameEn: "Video Editing skill",
+    short:
+      "ابعت لـ Claude الكليب أو الفويس أوفر والسكربت. السكيل تختار الستايل المناسب، تعملك ستوري بورد تراجعه، وبعدها تبني فيديو ناعم ونظيف بمؤثرات صوتية متزامنة مع كل كلمة.",
+    priceUsd: 10,
+    regularPriceUsd: 20,
+    type: "سكيل لـ Claude Code",
+    styles: [
+      {
+        key: "A",
+        name: "Amber glow",
+        kind: "توكينج هيد",
+        use: "عناوين متوهجة، كلمات متحركة، وشرائح شرح. للمحتوى الدافئ والراقي.",
+        image: "/demo/styles/style-a-amber-glow.jpg",
+      },
+      {
+        key: "B",
+        name: "Lime 3D",
+        kind: "توكينج هيد",
+        use: "كلمات ثلاثية الأبعاد متوهجة تحت الذقن وكاميرا ناعمة. للتقنية والمحتوى الحماسي.",
+        image: "/demo/styles/style-b-lime-3d.jpg",
+      },
+      {
+        key: "C",
+        name: "Editorial poster",
+        kind: "فويس أوفر",
+        use: "بوسترات تحريرية بصور أبيض وأسود وكاميرا لا تتوقف. للقصص والمحتوى التحفيزي.",
+        image: "/demo/styles/style-c-editorial-poster.jpg",
+      },
+      {
+        key: "D",
+        name: "Clean slides",
+        kind: "فويس أوفر · عربي أو إنجليزي",
+        use: "مشاهد نظيفة، كلمات تظهر بوضوح، وصورة لكل جملة. للشرح وتطوير الذات.",
+        image: "/demo/styles/style-d-clean-slide.jpg",
+      },
+      {
+        key: "E",
+        name: "Premium 3D",
+        kind: "فويس أوفر · 60 fps",
+        use: "استوديو ثلاثي الأبعاد وموبايلات بتعرض فيديوهاتك. لبيع خدمة أو منتج بأفخم شكل.",
+        image: "/demo/styles/style-e-premium-3d.jpg",
+      },
+    ],
     features: [
-      "Kinetic typing, a breathing, floating silhouette that reacts to the story, a camera dive into an eye, rolling role words and an end card with your handle",
-      "Your identity, not a template look: colours, any Google Font, name, up to 6 roles, handle and services line",
-      "Turns your photo or silhouette into a head-and-body character rig",
-      "Sound included: a sound-effect kit synced to the picture and an original music bed composed in code, mixed to -14 LUFS",
-      "1080×1920 at 60 fps, with an Instagram-safe final encode",
-      "A smoothness check (contact sheet and jerk numbers), plus the fixes for the feedback reels usually get",
+      "تختار الستايل والألوان بنفسها من كلامك وموضوعك، من غير ما تسألك",
+      "ستوري بورد كامل قبل أي مونتاج: صورة لكل مشهد ولكل انتقال، تراجعه وتوافق عليه",
+      "كل كلمة تظهر على الشاشة في نفس لحظة نطقها (توقيت الكلمات بالذكاء الاصطناعي)",
+      "عربي وإنجليزي، والنص العربي دايمًا في المنتصف أو على اليمين",
+      "تصميم صوتي بمؤثرات فقط، متزامن مع الصورة، ومضبوط على مستوى صوت مناسب للسوشيال",
+      "فحوصات جودة قبل التسليم: نعومة حركة الكاميرا، الانتقالات، والنصوص",
     ],
     includes: [
-      "The skill (SKILL.md and 3 reference guides)",
-      "Complete Remotion project template",
-      "Character, QA and final-render scripts",
-      "Sound-effect kit and music composer",
-      "Free updates",
+      "ملف السكيل (SKILL.md) بكل قواعد الستايلات",
+      "4 مشاريع Remotion جاهزة للستايلات الخمسة",
+      "أدوات: تفريغ الكلام، الستوري بورد، فحص النعومة، قص الصور، فصل المتحدث",
+      "خطوط (رخصة OFL) و20 صورة مقصوصة جاهزة",
+      "مكتبة مؤثرات صوتية مجانية الحقوق (CC0)",
+      "سكربت تجهيز يركّب كل شيء مرة واحدة",
     ],
     requirements: [
-      "Claude Code (terminal or desktop app)",
-      "Node.js 18 or newer",
-      "Python 3 with numpy, scipy and opencv-python",
-      "For a photo instead of a silhouette: rembg and onnxruntime",
+      "Claude Code (الترمينال أو تطبيق الديسكتوب)",
+      "Node.js 20 أو أحدث، وffmpeg",
+      "Python 3.10 أو أحدث",
+      "إنترنت أثناء التجهيز لأول مرة",
     ],
     forWho: [
-      "Freelancers and creators who want a polished intro for their profile",
-      "Editors and motion designers who want a fast, repeatable intro for clients",
-      "Developers who would rather tune code than keyframes",
+      "صناع المحتوى اللي عايزين ريلز احترافية من غير ساعات مونتاج",
+      "المونتيرين اللي عايزين يسلّموا شغل أسرع لعملائهم",
+      "أي حد عنده كليب أو فويس أوفر وعايز فيديو موشن جرافيك نظيف",
     ],
     notFor: [
-      "People who want to edit in After Effects or Premiere. The output is a Remotion (React) project",
-      "Long videos. It makes one short intro, which you can extend with Claude's help",
+      "اللي عايز يعدّل على تايم لاين بريمير أو كاب كات. الناتج مشروع Remotion (كود)",
+      "الأجهزة الضعيفة جدًا: الستايل E ثقيل في الرندر (ريل 33 ثانية حوالي ساعتين على 4 أنوية)",
     ],
     install: [
-      "# Unzip the downloaded file into your personal skills folder",
-      "unzip smooth-intro-reel.skill -d ~/.claude/skills/            # macOS / Linux",
-      "tar -xf smooth-intro-reel.skill -C $HOME\\.claude\\skills       # Windows PowerShell",
+      "# فك الملف في فولدر السكيلز",
+      "unzip video-editing.zip -d ~/.claude/skills/            # macOS / Linux",
+      "tar -xf video-editing.zip -C $HOME\\.claude\\skills     # Windows PowerShell",
       "",
-      "# Then, in Claude Code:",
-      "Make me an intro reel. My brand colours are …",
+      "# التجهيز مرة واحدة",
+      "bash ~/.claude/skills/video-editing/setup.sh",
+      "",
+      "# بعدها في Claude Code:",
+      "اعملي ريل من الكليب ده بالسكيل",
     ],
     video: {
-      src: "/demo/intro-reel.mp4",
-      poster: "/demo/intro-reel-poster.jpg",
-      caption: "My own intro reel, made with this skill. Sound on.",
+      src: "/demo/video-skill-montage.mp4",
+      poster: "/demo/video-skill-poster.jpg",
+      caption: "لقطات من فيديوهات حقيقية اتعملت بالسكيل",
     },
-    // Polar SANDBOX product. Replace with the production product ID at go-live.
-    polarProductId: "8f980c27-978a-4dab-8e7a-7b4ba3402e26",
-    gumroadUrl: "https://alykhalid.gumroad.com/l/smooth-intro-reel",
+    orderMessage: "السلام عليكم، عايز أشتري سكيل المونتاج (Video Editing skill) بسعر العرض 10$",
   },
 ];
 
