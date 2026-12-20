@@ -20,7 +20,7 @@ const plexArabic = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: `سكيل المونتاج لـ Claude | ${site.name}`, template: `%s | ${site.name}` },
+  title: { default: `سكيل المونتاج بالذكاء الاصطناعي | ${site.name}`, template: `%s | ${site.name}` },
   description: site.description,
 };
 
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Wordmark />
               </Link>
               <p className="mt-3 max-w-sm text-sm text-ink-soft">
-                الطلب والدفع مباشرة معي على واتساب. متجر مستقل، غير تابع لـ Anthropic.
+                الطلب والدفع مباشرة معي على واتساب. متجر مستقل، غير تابع لـ Anthropic أو OpenAI أو Google.
               </p>
             </div>
             <div className="text-sm">

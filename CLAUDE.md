@@ -5,10 +5,10 @@ Ali (freelance backend and AI-automation engineer, based in Egypt) sells **Claud
 
 ## Current setup (2026-12-15), overrides the older notes below
 - The site is **Arabic, RTL** (`<html lang="ar" dir="rtl">`), font IBM Plex Sans Arabic (OFL) loaded with `next/font/local` from `src/fonts/`.
-- **One product: the Video Editing skill** (`video-editing`), launch price **$10, regular $20**. Smooth Intro Reel was removed; `/products/*` redirects to `/`. The home page is the whole sales page (hero, 5 styles with contact sheets in `public/demo/styles/`, steps, features, FAQ, mobile buy bar).
+- **One product: the Video Editing skill** (`video-editing`), launch price **$10, regular $20**. Smooth Intro Reel was removed; `/products/*` redirects to `/`. The home page is the whole sales page (hero, styles D, E, G, H with contact sheets in `public/demo/styles/` (A, B, C and F are not shown), steps, features, FAQ, mobile buy bar).
 - **No checkout on the site.** Every Buy button opens WhatsApp (`wa.me/201023129345`) with a ready order message (`whatsappLink()` and `offer` in `site.ts`). Ali takes payment and sends the file in the chat. The Polar routes still exist but nothing links to them.
 - The offer has no end date yet. Set `offer.endsAt` to show "العرض حتى ...", and when it ends set `priceUsd` to `regularPriceUsd` or `offer.active = false`.
-- Hero video `public/demo/video-skill-montage.mp4` is a 20 s montage of clips from the skill's own approved reels (no audio).
+- Hero video `public/demo/video-skill-montage.mp4` is a 19.8 s montage (360x640, 30 fps, no audio, 0.35 s crossfades) of the approved reels of the shown styles only: E (`Downloads/1214(2).mp4`), H (`D:/Viral Reels/Test skill/work2/out/final.mp4`), G (`D:/Viral Reels/Test skill/work/final-v5/skill-reel-final-v5.mp4`) and D (media-pack clips `tv_door`, `ar_trophy`). Never use the clinic reel: it is client footage. Poster = frame at 1.0 s.
 
 ## Decisions already made
 - **Payments: Polar.sh** as merchant of record. It has the lowest fees of the options that pay out to Egypt. Per Polar's fee docs checked 2026-11-21, the Starter plan is 5% + 50¢ per sale, +1.5% for non-US cards (earlier notes said 4% + 40¢), plus Stripe payout fees of about $2/month + 0.25% + $0.25 + up to 1% FX. It pays out through Stripe Connect Express to Ali's **Egyptian EGP bank account** (he has his IBAN and SWIFT). Stripe rejects Payoneer and Wise. Fallback if Stripe onboarding fails: Gumroad (pays Egyptian banks in EGP, but costs about 10% + 50¢ plus card fees).

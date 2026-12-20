@@ -1,45 +1,75 @@
 import { products } from "@/lib/products";
 import { ReelVideo } from "@/components/ReelVideo";
 import { BuyButton, Price, TrustLine } from "@/components/BuyButton";
+import { whatsappLink } from "@/lib/site";
 
 // One product for now: the Video Editing skill.
 const [p] = products;
 
+// The AI agents the skill works with. "Works with" only: not every agent is tested yet.
+const agents = ["Claude Code", "Codex", "Antigravity"];
+
+const needs = [
+  { icon: "computer", t: "جهاز كمبيوتر", d: "ويندوز أو ماك." },
+  {
+    icon: "agent",
+    t: "وكيل ذكاء اصطناعي واحد",
+    d: "Claude Code أو Codex أو Antigravity. كل واحد له حساب أو اشتراك خاص فيه، وهذا منفصل عن الـ 10 دولار حق السكيل.",
+  },
+  { icon: "node", t: "Node.js وأدوات مجانية", d: "كلها مجانية، وأرسل لك خطوات التجهيز مع السكيل." },
+] as const;
+
 const steps = [
-  ["تفهم الفيديو", "تقرأ الكليب أو الفويس والسكربت، وتطلع توقيت كل كلمة، وتحدد النبرة والجمهور."],
-  ["تختار الستايل", "من الستايلات الجاهزة أو تعملك ستايل جديد على هويتك، وتختار الألوان المناسبة. من غير ما تسألك."],
-  ["ستوري بورد تراجعه", "صورة لكل مشهد ولكل انتقال، بالكلام والصور والصوت. مفيش مونتاج قبل موافقتك."],
+  ["تفهم الفيديو", "تقرأ الكليب أو الفويس والسكربت، وتطلّع توقيت كل كلمة، وتحدد النبرة والجمهور."],
+  ["تختار الستايل", "من الستايلات الجاهزة أو تسوي لك ستايل جديد على هويتك، وتختار الألوان المناسبة. بدون ما تسألك."],
+  ["ستوري بورد تراجعه", "صورة لكل مشهد ولكل انتقال، بالكلام والصور والصوت. ما فيه مونتاج قبل موافقتك."],
   ["تبني وتفحص", "تبني الفيديو، وتفحص نعومة الحركة والانتقالات والنصوص والصوت قبل ما تسلّمه."],
 ];
 
-const faqs = [
+const faqs: { q: string; a: string; link?: { label: string; href: string } }[] = [
   {
-    q: "إزاي أشتري؟",
-    a: "اضغط زرار الشراء، هيفتح واتساب برسالة جاهزة. ابعتها وأنا هرد عليك بطرق الدفع المتاحة، وبعد الدفع يوصلك ملف السكيل.",
+    q: "كيف أشتري؟",
+    a: "اضغط زر الشراء، ويفتح لك واتساب برسالة جاهزة. أرسلها وأرد عليك بطرق الدفع المتاحة، وبعد الدفع يوصلك ملف السكيل.",
   },
   {
-    q: "محتاج أكون فاهم مونتاج أو برمجة؟",
-    a: "لا. أنت بتبعت الكليب أو الفويس والسكربت وClaude بيعمل الشغل. محتاج بس تركّب الأدوات مرة واحدة، والسكيل فيها سكربت تجهيز بيعمل ده.",
+    q: "لازم أدفع اشتراك Claude؟",
+    a: "لا. أي وكيل من الثلاثة يكفي: Claude Code أو Codex أو Antigravity. كل واحد له تسعيره الخاص، وهذا منفصل عن سعر السكيل.",
   },
   {
-    q: "بتشتغل بالعربي؟",
-    a: "أيوه. عربي وإنجليزي، والنص العربي بيتظبط في المنتصف أو على اليمين. الستايل D معمول أصلًا لفيديوهات الشرح بالعربي.",
+    q: "أقدر أستخدمها مع Codex أو Antigravity؟",
+    a: "إيه، تشتغل مع Claude Code وCodex وAntigravity. تحط فولدر السكيل في المكان اللي يقرأ منه الوكيل السكيلز أو التعليمات، وأرسل لك الخطوات بالضبط لكل وكيل مع السكيل.",
   },
   {
-    q: "ينفع أستخدم الفيديوهات تجاريًا أو أعملها لعملاء؟",
-    a: "أيوه، الفيديوهات اللي تعملها ملكك. المؤثرات الصوتية المرفقة مجانية الحقوق (CC0) والخطوط برخصة OFL. ممنوع تبيع أو تشارك ملف السكيل نفسه.",
+    q: "ما عندي أي وكيل. وش أسوي؟",
+    a: "أسوي لك الريل جاهز. كلمني على واتساب.",
+    link: {
+      label: "كلمني على واتساب",
+      href: whatsappLink("السلام عليكم، ما عندي وكيل ذكاء اصطناعي وأبي تسوي لي ريل جاهز"),
+    },
   },
   {
-    q: "هل في أي رخصة لازم أعرفها؟",
-    a: "السكيل مبنية على Remotion، وده مجاني للأفراد وللشركات لحد 3 أشخاص. الشركات الأكبر محتاجة رخصة شركة من Remotion.",
+    q: "لازم أكون فاهم مونتاج أو برمجة؟",
+    a: "لا. أنت ترسل الكليب أو الفويس والسكربت، والوكيل يسوي الشغل. بس تحتاج تركّب الأدوات مرة وحدة، والسكيل فيها سكربت تجهيز يسوي هذا.",
   },
   {
-    q: "الرندر بياخد وقت قد إيه؟",
-    a: "على حسب الستايل وجهازك. الستايلات A إلى D أسرع بكتير، والستايل E (ثلاثي الأبعاد) هو الأتقل: ريل 33 ثانية بياخد حوالي ساعتين على 4 أنوية.",
+    q: "تشتغل بالعربي؟",
+    a: "إيه. عربي وإنجليزي، والنص العربي ينضبط في المنتصف أو على اليمين. الستايل D مسوّى أصلًا لفيديوهات الشرح بالعربي.",
   },
   {
-    q: "لو وقفت في حاجة؟",
-    a: "كلمني على نفس رقم الواتساب وأنا أساعدك تشغّلها.",
+    q: "أقدر أستخدم الفيديوهات تجاريًا أو أسويها لعملاء؟",
+    a: "إيه، الفيديوهات اللي تسويها ملكك. المؤثرات الصوتية المرفقة مجانية الحقوق (CC0) والخطوط برخصة OFL. ممنوع تبيع أو تشارك ملف السكيل نفسه.",
+  },
+  {
+    q: "فيه أي رخصة لازم أعرفها؟",
+    a: "السكيل مبنية على Remotion، وهو مجاني للأفراد وللشركات إلى 3 أشخاص. الشركات الأكبر تحتاج رخصة شركة من Remotion.",
+  },
+  {
+    q: "كم ياخذ الرندر؟",
+    a: "يعتمد على الستايل وجهازك. الستايل D أسرع بكثير، والستايلات ثلاثية الأبعاد (E وG وH) أثقل: ريل 33 ثانية بستايل E ياخذ تقريبًا ساعتين على 4 أنوية.",
+  },
+  {
+    q: "لو علقت في شي؟",
+    a: "كلمني على نفس رقم الواتساب وأساعدك تشغّلها.",
   },
 ];
 
@@ -57,8 +87,16 @@ export default function Home() {
             <h1 className="mt-3 font-display text-[38px] font-bold leading-[1.25] sm:text-[56px]">
               ريلز احترافية،
               <br />
-              <span className="text-amber-deep">Claude</span> يعمل المونتاج بدالك.
+              و<span className="text-amber-deep">الذكاء الاصطناعي</span> يسوي المونتاج بدالك.
             </h1>
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-ink-soft">تشتغل مع:</span>
+              {agents.map((a) => (
+                <span key={a} dir="ltr" className="rounded-full border border-line bg-white px-3 py-1 font-semibold text-ink">
+                  {a}
+                </span>
+              ))}
+            </div>
             <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-ink-soft">{p.short}</p>
 
             <div className="mt-8 rounded-2xl border border-line bg-white/90 p-5 sm:max-w-md">
@@ -72,7 +110,7 @@ export default function Home() {
             <ul className="mt-8 grid max-w-md grid-cols-3 gap-4 text-sm">
               <li>
                 <p className="font-display text-2xl font-bold" dir="ltr">+5</p>
-                <p className="text-ink-soft">ستايلات وأكتر</p>
+                <p className="text-ink-soft">ستايلات وأكثر</p>
               </li>
               <li>
                 <p className="font-display text-2xl font-bold">عربي</p>
@@ -93,12 +131,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The five styles, with real contact sheets */}
+      {/* What you need: said up front so nobody thinks they must subscribe to one AI */}
+      <section id="needs" className="scroll-mt-16 border-b border-line bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-14">
+          <h2 className="font-display text-3xl font-bold">وش تحتاج؟</h2>
+          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+            {needs.map((n) => (
+              <li key={n.t} className="flex gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-paper text-ink">
+                  <NeedIcon name={n.icon} />
+                </span>
+                <div>
+                  <h3 className="font-semibold">{n.t}</h3>
+                  <p className="mt-1 text-ink-soft">{n.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* The styles, with real contact sheets */}
       <section id="styles" className="scroll-mt-16">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">ستايلات جاهزة، وتقدر تعمل غيرها كتير</h2>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">ستايلات جاهزة، وتقدر تسوي غيرها كثير</h2>
           <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            دي أمثلة من الستايلات الجاهزة، لقطات من فيديوهات حقيقية. السكيل مش محصورة فيها: اطلب أي ستايل أو هوية وهي تبنيه بنفس النعومة.
+            هذي أمثلة من الستايلات الجاهزة، لقطات من فيديوهات حقيقية. السكيل مو محصورة فيها: اطلب أي ستايل أو هوية وهي تبنيه بنفس النعومة.
           </p>
           <div className="mt-10 space-y-8">
             {p.styles.map((s) => (
@@ -128,7 +186,8 @@ export default function Home() {
       {/* How it works */}
       <section className="border-y border-line bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-          <h2 className="font-display text-3xl font-bold">بتشتغل إزاي؟</h2>
+          <h2 className="font-display text-3xl font-bold">كيف تشتغل؟</h2>
+          <p className="mt-3 max-w-2xl text-lg text-ink-soft">الوكيل يشغّل السكيل على جهازك، وهي تمشي على هالخطوات:</p>
           <ol className="mt-10 grid gap-8 md:grid-cols-4">
             {steps.map(([t, d], i) => (
               <li key={t} className="flex gap-4 md:block">
@@ -150,7 +209,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
           <div className="grid gap-10 rounded-2xl border border-line bg-white p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <h2 className="font-display text-3xl font-bold sm:text-4xl">السكيل بتعمل إيه</h2>
+              <h2 className="font-display text-3xl font-bold sm:text-4xl">وش تسوي السكيل؟</h2>
               <ul className="mt-7 space-y-3">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-3">
@@ -163,7 +222,7 @@ export default function Home() {
             <div className="flex flex-col justify-between rounded-xl bg-paper p-6 sm:p-7">
               <div>
                 <Price product={p} />
-                <h3 className="mt-7 font-semibold">جوّه السكيل</h3>
+                <h3 className="mt-7 font-semibold">داخل السكيل</h3>
                 <ul className="mt-2 space-y-1.5 text-[15px] text-ink-soft">
                   {p.includes.map((i) => <li key={i}>• {i}</li>)}
                 </ul>
@@ -183,7 +242,7 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="font-display text-xl font-bold">هتحتاج</h3>
+              <h3 className="font-display text-xl font-bold">المتطلبات بالتفصيل</h3>
               <ul className="mt-3 space-y-2 text-ink-soft">
                 {p.requirements.map((r) => <li key={r}>• {r}</li>)}
               </ul>
@@ -211,6 +270,16 @@ export default function Home() {
                 </span>
               </summary>
               <p className="mt-3 max-w-[62ch] text-ink-soft">{f.a}</p>
+              {f.link && (
+                <a
+                  href={f.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block font-semibold text-amber-deep underline underline-offset-4 hover:text-ink"
+                >
+                  {f.link.label}
+                </a>
+              )}
             </details>
           ))}
         </div>
@@ -239,6 +308,30 @@ function Check() {
     <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden className="mt-0.5 shrink-0">
       <circle cx="11" cy="11" r="10" fill="var(--paper)" stroke="var(--line)" />
       <path d="M6.5 11.2l3 3 6-6" fill="none" stroke="var(--amber-deep)" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function NeedIcon({ name }: { name: "computer" | "agent" | "node" }) {
+  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "computer")
+    return (
+      <svg {...common}>
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    );
+  if (name === "agent")
+    return (
+      <svg {...common}>
+        <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z" />
+        <path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
+      <path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
     </svg>
   );
 }

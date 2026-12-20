@@ -2,9 +2,9 @@
 
 export const site = {
   name: "aly.build",
-  tagline: "سكيلز Claude مبنية من شغل حقيقي",
+  tagline: "سكيلز للذكاء الاصطناعي مبنية من شغل حقيقي",
   description:
-    "سكيل المونتاج لـ Claude Code: ابعت الكليب أو الفويس أوفر، وClaude يختار الستايل ويعمل ستوري بورد ويبني فيديو ناعم ونظيف بمؤثرات صوتية.",
+    "سكيل المونتاج بالذكاء الاصطناعي، تشتغل مع Claude Code وCodex وAntigravity: أرسل الكليب أو الفويس أوفر، والوكيل يختار الستايل ويسوي ستوري بورد ويبني فيديو ناعم ونظيف بمؤثرات صوتية.",
   author: "Ali Elzeary",
   // Orders are taken on WhatsApp. International format, digits only (used in wa.me links).
   whatsapp: "201023129345",
