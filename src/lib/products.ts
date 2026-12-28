@@ -6,18 +6,23 @@ export type DemoLine =
   | { kind: "step"; text: string } // what the skill is doing
   | { kind: "out"; text: string }; // the result
 
-export type Style = { key: string; name: string; kind: string; use: string; image: string };
+export type Style = { key: string; name: string; kind: string; use: string; image: string; width: number; height: number };
+
+/** A full video made with the skill, playable on the page. */
+export type Reel = { name: string; kind: string; use: string; note?: string; src: string; poster: string; wide?: boolean };
 
 export type Product = {
   slug: string;
   name: string;
   nameEn: string;
   short: string;
+  /** Price while the offer in site.ts runs. */
   priceUsd: number;
-  /** The normal price, shown struck through while the offer runs. */
+  /** The normal price: struck through while the offer runs, the only price after it. */
   regularPriceUsd: number;
   type: string;
   styles: Style[];
+  reels: Reel[];
   features: string[];
   includes: string[];
   requirements: string[];
@@ -25,8 +30,9 @@ export type Product = {
   runsOn: string[];
   video?: { src: string; poster: string; caption: string };
   demo?: DemoLine[];
-  /** Message pre-filled in WhatsApp when the visitor presses Buy. */
+  /** Messages pre-filled in WhatsApp when the visitor presses Buy: during the offer, and after it. */
   orderMessage: string;
+  regularOrderMessage: string;
 };
 
 export const products: Product[] = [
@@ -46,13 +52,8 @@ export const products: Product[] = [
         kind: "فويس أوفر · عربي أو إنجليزي",
         use: "مشاهد نظيفة، كلمات تظهر بوضوح، وصورة لكل جملة. للشرح وتطوير الذات.",
         image: "/demo/styles/style-d-clean-slide.jpg",
-      },
-      {
-        key: "E",
-        name: "Premium 3D",
-        kind: "فويس أوفر · 60 fps",
-        use: "استوديو ثلاثي الأبعاد وموبايلات تعرض فيديوهاتك. لبيع خدمة أو منتج بأفخم شكل.",
-        image: "/demo/styles/style-e-premium-3d.jpg",
+        width: 1764,
+        height: 388,
       },
       {
         key: "G",
@@ -60,6 +61,8 @@ export const products: Product[] = [
         kind: "فويس أوفر · 60 fps",
         use: "استوديو نهاري فاتح، أجسام ثلاثية الأبعاد من زجاج وكروم بلون أزرق كوبالت، وكلمات عربية كبيرة بعمق. لبيع منتج أو خدمة بشكل نظيف وسريع.",
         image: "/demo/styles/style-g-cobalt-glass.jpg",
+        width: 2636,
+        height: 420,
       },
       {
         key: "H",
@@ -67,6 +70,40 @@ export const products: Product[] = [
         kind: "فويس أوفر · 60 fps",
         use: "معرض حجري دافي، منحوتات على قواعد، ولون زمردي واحد مع خطوط عربية عريضة في الوسط. للنصايح والمحتوى التعليمي بشكل سينمائي.",
         image: "/demo/styles/style-h-stone-gallery.jpg",
+        width: 2876,
+        height: 420,
+      },
+    ],
+    reels: [
+      {
+        name: "Documentary",
+        kind: "وثائقي · فيديو عريض 16:9",
+        use: "قصة حقيقية براوي واحد، وكاميرا بتتحرك جوه صور واقعية كأنها لقطة واحدة ما بتقطعش. للقصص والتاريخ وقنوات يوتيوب.",
+        note: "الستايل ده بس محتاج Adobe After Effects (اشتراك منفصل) وحساب Gemini للصور. اتجرب على نسخة 2022 على ويندوز.",
+        src: "/demo/reels/documentary.mp4",
+        poster: "/demo/reels/documentary.jpg",
+        wide: true,
+      },
+      {
+        name: "ڤيلورا",
+        kind: "إعلان منتج",
+        use: "أوضة واحدة بتتغيّر مع كل كوفرتة.",
+        src: "/demo/reels/velora.mp4",
+        poster: "/demo/reels/velora.jpg",
+      },
+      {
+        name: "أربع ريلز بأداة واحدة",
+        kind: "أربع ستايلات في ريل",
+        use: "أربع ريلز مختلفة، كلها معمولة بنفس السكيل.",
+        src: "/demo/reels/four-reels.mp4",
+        poster: "/demo/reels/four-reels.jpg",
+      },
+      {
+        name: "القهوة",
+        kind: "إعلان بمشهد 3D",
+        use: "نفس الجملة 3 مرات، وكل مرة بشكل أقوى.",
+        src: "/demo/reels/coffee.mp4",
+        poster: "/demo/reels/coffee.jpg",
       },
     ],
     features: [
@@ -106,6 +143,7 @@ export const products: Product[] = [
       caption: "لقطات من فيديوهات حقيقية معمولة بالسكيل",
     },
     orderMessage: "السلام عليكم، عايز أشتري سكيل المونتاج بسعر العرض 10$",
+    regularOrderMessage: "السلام عليكم، عايز أشتري سكيل المونتاج بسعر 20$",
   },
 ];
 

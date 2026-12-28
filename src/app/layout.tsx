@@ -7,15 +7,11 @@ import { site, whatsappLink } from "@/lib/site";
 import { products } from "@/lib/products";
 import { BuyButton } from "@/components/BuyButton";
 
-// IBM Plex Sans Arabic (SIL OFL 1.1), bundled locally. It also has Latin glyphs.
-const plexArabic = localFont({
-  src: [
-    { path: "../fonts/IBMPlexSansArabic-Regular.ttf", weight: "400", style: "normal" },
-    { path: "../fonts/IBMPlexSansArabic-Medium.ttf", weight: "500", style: "normal" },
-    { path: "../fonts/IBMPlexSansArabic-SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "../fonts/IBMPlexSansArabic-Bold.ttf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-plex-ar",
+// Rubik (SIL OFL 1.1), one variable file with Arabic and Latin, bundled locally.
+const rubik = localFont({
+  src: "../fonts/Rubik-var.woff2",
+  weight: "300 900",
+  variable: "--font-rubik",
   display: "swap",
 });
 
@@ -30,7 +26,7 @@ function Wordmark() {
   // "aly.build" with the dot in amber. The visible text stays the real name for screen readers.
   const [first, rest] = site.name.split(".");
   return (
-    <span className="font-display text-[22px] font-bold" dir="ltr">
+    <span className="font-sans text-[22px] font-bold" dir="ltr">
       {first}
       <span className="sr-only">.</span>
       <span aria-hidden className="mx-[2px] inline-block h-[7px] w-[7px] rounded-full bg-amber" />
@@ -41,25 +37,26 @@ function Wordmark() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`h-full antialiased ${plexArabic.variable}`}>
+    <html lang="ar" dir="rtl" className={`h-full antialiased ${rubik.variable}`}>
       <body className="flex min-h-full flex-col">
-        <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur">
-          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <header className="sticky top-0 z-40 bg-paper/80 backdrop-blur-md">
+          <nav className="mx-auto flex h-16 max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6">
             <Link href="/" className="whitespace-nowrap" aria-label={`${site.name} الرئيسية`}>
               <Wordmark />
             </Link>
-            <div className="flex items-center gap-5 whitespace-nowrap text-[15px] text-ink-soft">
-              <Link href="/#styles" className="hidden hover:text-ink sm:inline">الستايلات</Link>
-              <Link href="/#faq" className="hidden hover:text-ink sm:inline">أسئلة</Link>
-              <BuyButton product={product} label={`اشتري بـ ${product.priceUsd}$`} />
+            <div className="flex items-center gap-5 whitespace-nowrap text-[15px] text-ink">
+              <Link href="/#styles" className="py-3 underline-offset-8 hover:underline">الستايلات</Link>
+              <Link href="/#faq" className="py-3 underline-offset-8 hover:underline">أسئلة</Link>
+              {/* On phones the opening and the bottom bar already carry the buy button */}
+              <div className="hidden sm:block"><BuyButton product={product} label="short" /></div>
             </div>
           </nav>
         </header>
 
         <main className="flex-1">{children}</main>
 
-        <footer className="border-t border-line bg-white pb-24 lg:pb-0">
-          <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
+        <footer className="border-t border-line pb-24 lg:pb-0">
+          <div className="mx-auto grid max-w-[1200px] gap-8 px-6 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
             <div>
               <Link href="/" aria-label={`${site.name} الرئيسية`}>
                 <Wordmark />
@@ -70,25 +67,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="text-sm">
               <p className="font-semibold">السكيل</p>
-              <ul className="mt-3 space-y-2 text-ink-soft">
-                <li><Link href="/#styles" className="hover:text-ink">الستايلات</Link></li>
-                <li><Link href="/#faq" className="hover:text-ink">أسئلة</Link></li>
+              <ul className="mt-2 text-ink-soft">
+                <li><Link href="/#styles" className="inline-block py-1.5 hover:text-ink">الستايلات</Link></li>
+                <li><Link href="/#faq" className="inline-block py-1.5 hover:text-ink">أسئلة</Link></li>
               </ul>
             </div>
             <div className="text-sm">
               <p className="font-semibold">تواصل</p>
-              <ul className="mt-3 space-y-2 text-ink-soft">
+              <ul className="mt-2 text-ink-soft">
                 <li>
-                  <a href={whatsappLink("السلام عليكم، عندي سؤال عن سكيل المونتاج")} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+                  <a href={whatsappLink("السلام عليكم، عندي سؤال عن سكيل المونتاج")} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-ink">
                     واتساب: <span dir="ltr">{site.whatsappDisplay}</span>
                   </a>
                 </li>
-                <li><Link href="/refund" className="hover:text-ink">سياسة الاسترجاع</Link></li>
-                <li><Link href="/terms" className="hover:text-ink">الشروط</Link></li>
+                <li><Link href="/refund" className="inline-block py-1.5 hover:text-ink">سياسة الاسترجاع</Link></li>
+                <li><Link href="/terms" className="inline-block py-1.5 hover:text-ink">الشروط</Link></li>
               </ul>
             </div>
           </div>
-          <p className="mx-auto max-w-6xl px-6 pb-8 text-xs text-ink-soft">© 2026 <span dir="ltr">{site.author}</span></p>
+          <p className="mx-auto max-w-[1200px] px-6 pb-8 text-xs text-ink-soft">© 2026 <span dir="ltr">{site.author}</span></p>
         </footer>
       </body>
     </html>

@@ -14,12 +14,12 @@ export const site = {
   },
 };
 
-// The launch offer. Keep it true: when the offer ends, set priceUsd to regularPriceUsd (or set active: false).
-// endsAt: an ISO date ("2026-12-31") shows "العرض حتى ..." on the page; leave "" for no date.
+// The offer. priceUsd holds until endsAt, then every price and message goes back to regularPriceUsd by itself (see deal.ts).
+// The countdown on the page runs to this same moment. Keep it a real date: do not move it to keep the urgency going.
 export const offer = {
   active: true,
-  label: "سعر الإطلاق لفترة محدودة",
-  endsAt: "",
+  // Midnight at the end of 31 December 2026, Egypt time
+  endsAt: "2027-01-01T00:00:00+02:00",
 };
 
 /** Pre-filled WhatsApp text for "I make the reel for you" (Card B and the no-agent FAQ). */
@@ -28,10 +28,4 @@ export const readyReelMessage = "السلام عليكم، عايز ريل جا�
 /** wa.me link with a ready message, so the visitor only has to press send. */
 export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
-}
-
-export function offerEndText(): string | null {
-  if (!offer.active || !offer.endsAt) return null;
-  const d = new Date(`${offer.endsAt}T23:59:00+02:00`);
-  return `العرض حتى ${d.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" })}`;
 }

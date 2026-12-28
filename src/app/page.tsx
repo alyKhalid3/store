@@ -1,6 +1,8 @@
 import { products } from "@/lib/products";
-import { ReelVideo } from "@/components/ReelVideo";
-import { BuyButton, Price, ReadyReelButton, TrustLine } from "@/components/BuyButton";
+import { BuyBar } from "@/components/BuyBar";
+import { Here } from "@/components/Here";
+import { FilmHero } from "@/components/FilmHero";
+import { BuyButton, OfferTimer, Price, ReadyReelButton, TrustLine } from "@/components/BuyButton";
 import { readyReelMessage, whatsappLink } from "@/lib/site";
 
 // One product for now: the Video Editing skill.
@@ -10,14 +12,9 @@ const [p] = products;
 const agents = ["Claude Code", "Codex", "Antigravity"];
 
 const needs = [
-  { icon: "computer", t: "جهاز كمبيوتر", d: "ويندوز أو ماك." },
-  {
-    icon: "agent",
-    t: "وكيل ذكاء اصطناعي واحد",
-    d: "Claude Code أو Codex أو Antigravity. كل واحد ليه حساب أو اشتراك خاص بيه، وده منفصل عن الـ 10 دولار تمن السكيل.",
-  },
-  { icon: "node", t: "Node.js وأدوات مجانية", d: "كلها مجانية، وهبعتلك خطوات التجهيز مع السكيل." },
-] as const;
+  ["جهاز كمبيوتر", "ويندوز أو ماك."],
+  ["Node.js وأدوات مجانية", "كلها مجانية، وهبعتلك خطوات التجهيز مع السكيل."],
+];
 
 const steps = [
   ["بتفهم الفيديو", "بتقرا الكليب أو الفويس والسكريبت، وتطلّع توقيت كل كلمة، وتحدد النبرة والجمهور."],
@@ -70,7 +67,7 @@ const faqs: { q: string; a: string; link?: { label: string; href: string } }[] =
   },
   {
     q: "الرندر بياخد وقت قد إيه؟",
-    a: "على حسب الستايل وجهازك. الستايل D أسرع بكتير، والستايلات ثلاثية الأبعاد (E وG وH) أتقل: ريل 33 ثانية بستايل E بياخد حوالي ساعتين على 4 أنوية.",
+    a: "على حسب الستايل وجهازك. الستايل D أسرع بكتير، والستايلات ثلاثية الأبعاد (G وH) أتقل: ريل 3D مدته 33 ثانية بياخد حوالي ساعتين على 4 أنوية. وفي ستايل Documentary، الدقيقة بتاخد من ساعة لساعتين على كارت RTX 3050.",
   },
   {
     q: "لو وقفت في حاجة؟",
@@ -78,237 +75,241 @@ const faqs: { q: string; a: string; link?: { label: string; href: string } }[] =
   },
 ];
 
+const wrap = "mx-auto max-w-[1200px] px-4 sm:px-6";
+const h2 = "font-display text-[1.7rem] font-semibold leading-[1.45] sm:text-4xl sm:leading-[1.4]";
+
 export default function Home() {
+  const wide = p.reels.filter((r) => r.wide);
+  const tall = p.reels.filter((r) => !r.wide);
+  const details: [string, string[]][] = [
+    ["جوّه السكيل", p.includes],
+    ["المتطلبات بالتفصيل", p.requirements],
+    ["مناسبة لـ", p.forWho],
+    ["بتشتغل على", p.runsOn],
+  ];
+
   return (
     <>
-      {/* Hero: price and the real output up front */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="blueprint pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:pb-20 lg:pt-16">
-          <div>
-            <p className="text-sm font-semibold text-amber-deep">
-              {p.type} · <span dir="ltr">{p.nameEn}</span>
-            </p>
-            <h1 className="mt-3 font-display text-[38px] font-bold leading-[1.25] sm:text-[56px]">
-              ريلز احترافية،
-              <br />
-              و<span className="text-amber-deep">الذكاء الاصطناعي</span> بيعمل المونتاج بدالك.
+      {/* Opening: the offer on an empty wall, beside a film strip of real reels that glides in and stops */}
+      <section id="opening" className="film-hero">
+        <FilmHero />
+        <div className="mx-auto w-full max-w-[1520px] px-4 pt-7 sm:px-6 sm:pt-12 min-[1280px]:pb-[clamp(3.25rem,4.6vw,6.5rem)] min-[1280px]:pt-0">
+          <div className="film-text min-[1280px]:max-w-[29.5vw] 2xl:max-w-[30rem]">
+            <h1>
+              <span className="block text-[clamp(2.4rem,3.7vw,3.7rem)] font-bold leading-[1.25]">ريلز احترافية،</span>
+              <span className="mt-1 block text-[clamp(1.2rem,1.65vw,1.65rem)] font-medium leading-[1.5]">والذكاء الاصطناعي بيعمل المونتاج بدالك.</span>
             </h1>
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-ink-soft">بتشتغل مع:</span>
-              {agents.map((a) => (
-                <span key={a} dir="ltr" className="rounded-full border border-line bg-white px-3 py-1 font-semibold text-ink">
-                  {a}
-                </span>
-              ))}
+            <p className="mt-3 max-w-[34rem] leading-[1.7]">
+              ابعت للوكيل الكليب أو الفويس أوفر والسكريبت. السكيل بتعملك ستوري بورد تراجعه، وبعدها بتبني الفيديو.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-4">
+              <div className="w-full sm:w-auto"><BuyButton product={p} size="lg" full /></div>
+              <div className="flex w-full flex-wrap items-center gap-x-7 gap-y-3">
+                <Price product={p} size="md" note={false} />
+                <OfferTimer product={p} />
+              </div>
             </div>
-            <p className="mt-5 max-w-[36rem] text-lg leading-relaxed text-ink-soft">{p.short}</p>
+          </div>
+          {/* Wide screens: on the bottom line, beside the pause button */}
+          <div className="mt-3 min-[1280px]:absolute min-[1280px]:bottom-5 min-[1280px]:right-44 min-[1280px]:mt-0"><Here /></div>
+        </div>
+      </section>
 
-            <div className="mt-8 rounded-2xl border border-line bg-white/90 p-5 sm:max-w-md">
+      {/* Two paths, then what you need: said up front so nobody thinks they must subscribe to one AI */}
+      <section id="paths" className={`${wrap} scroll-mt-16 pt-12 lg:pt-16`}>
+        <h2 className={h2}>اختار اللي يناسبك</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-[1.35fr_1fr]">
+          <article className="rise flex flex-col rounded-2xl bg-raise p-6 sm:p-8">
+            <h3 className="font-display text-2xl font-semibold">اعمل الريل بنفسك</h3>
+            <div className="mb-6 mt-5 grid flex-1 content-start gap-x-8 gap-y-4 sm:grid-cols-[auto_1fr]">
               <Price product={p} />
-              <div className="mt-5">
-                <BuyButton product={p} size="lg" full />
+              <div className="space-y-2 text-ink-soft">
+                <p>الدفع بالدولار أو بالجنيه المصري (فودافون كاش أو إنستاباي)</p>
+                <p>محتاج كمبيوتر ووكيل ذكاء اصطناعي واحد: Claude Code أو Codex أو Antigravity.</p>
               </div>
-              <TrustLine className="mt-3" />
             </div>
-
-            <ul className="mt-8 grid max-w-md grid-cols-3 gap-4 text-sm">
-              <li>
-                <p className="font-display text-2xl font-bold" dir="ltr">+5</p>
-                <p className="text-ink-soft">ستايلات وأكتر</p>
-              </li>
-              <li>
-                <p className="font-display text-2xl font-bold">عربي</p>
-                <p className="text-ink-soft">وإنجليزي</p>
-              </li>
-              <li>
-                <p className="font-display text-2xl font-bold" dir="ltr">9:16</p>
-                <p className="text-ink-soft">ريلز وتيك توك</p>
-              </li>
-            </ul>
-          </div>
-          {p.video && (
-            <figure>
-              <ReelVideo src={p.video.src} poster={p.video.poster} label={`فيديو توضيحي: ${p.name}`} sound={false} />
-              <figcaption className="mt-4 text-center text-sm text-ink-soft">{p.video.caption}</figcaption>
-            </figure>
-          )}
+            <BuyButton product={p} size="lg" full label="order" />
+          </article>
+          <article className="rise flex flex-col rounded-2xl border border-line p-6 sm:p-8">
+            <h3 className="font-display text-2xl font-semibold">أنا أعملك الريل</h3>
+            <div className="mb-6 mt-5 flex-1 space-y-2">
+              <p className="text-lg font-semibold">ابعتلي فكرتك أو السكريبت، وأقولك السعر والميعاد</p>
+              <p className="text-ink-soft">لو معندكش وكيل ذكاء اصطناعي، أو معندكش وقت.</p>
+            </div>
+            <ReadyReelButton />
+          </article>
         </div>
-      </section>
 
-      {/* Two paths: buy the skill, or have the reel made */}
-      <section id="paths" className="scroll-mt-16 border-b border-line">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">اختار اللي يناسبك</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <article className="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
-              <h3 className="font-display text-2xl font-bold">اعمل الريل بنفسك</h3>
-              <div className="mt-5">
-                <Price product={p} />
+        <div id="needs" className="mt-12 scroll-mt-20 lg:mt-14">
+          <h2 className="font-display text-xl font-semibold">محتاج إيه؟</h2>
+          <dl className="mt-4 grid gap-x-10 gap-y-5 md:grid-cols-[1.7fr_0.8fr_1.2fr]">
+            <div>
+              <dt className="font-semibold">وكيل ذكاء اصطناعي واحد يكفي</dt>
+              <dd className="text-ink-soft">
+                {agents.join(" أو ")}. كل واحد ليه حساب أو اشتراك خاص بيه، وده منفصل عن سعر السكيل.
+              </dd>
+            </div>
+            {needs.map(([t, d]) => (
+              <div key={t}>
+                <dt className="font-semibold">{t}</dt>
+                <dd className="text-ink-soft">{d}</dd>
               </div>
-              <p className="mt-3 text-sm text-ink-soft">الدفع بالدولار أو بالجنيه المصري (فودافون كاش أو إنستاباي)</p>
-              <p className="mb-7 mt-5">محتاج كمبيوتر ووكيل ذكاء اصطناعي واحد: Claude Code أو Codex أو Antigravity.</p>
-              <div className="mt-auto">
-                <BuyButton product={p} size="lg" full label="اطلبها على واتساب" />
-              </div>
-            </article>
-            <article className="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
-              <h3 className="font-display text-2xl font-bold">أنا أعملك الريل</h3>
-              <p className="mt-5 text-xl font-semibold leading-relaxed">ابعتلي فكرتك أو السكريبت، وأقولك السعر والميعاد</p>
-              <p className="mb-7 mt-3 text-ink-soft">لو معندكش وكيل ذكاء اصطناعي، أو معندكش وقت.</p>
-              <div className="mt-auto">
-                <ReadyReelButton />
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* What you need: said up front so nobody thinks they must subscribe to one AI */}
-      <section id="needs" className="scroll-mt-16 border-b border-line bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-14">
-          <h2 className="font-display text-3xl font-bold">محتاج إيه؟</h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3">
-            {needs.map((n) => (
-              <li key={n.t} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-paper text-ink">
-                  <NeedIcon name={n.icon} />
-                </span>
-                <div>
-                  <h3 className="font-semibold">{n.t}</h3>
-                  <p className="mt-1 text-ink-soft">{n.d}</p>
-                </div>
-              </li>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
-      {/* The styles, with real contact sheets */}
-      <section id="styles" className="scroll-mt-16">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-          <h2 className="font-display text-3xl font-bold sm:text-4xl">ستايلات جاهزة، وتقدر تعمل غيرها كتير</h2>
-          <p className="mt-3 max-w-2xl text-lg text-ink-soft">
-            دي أمثلة من الستايلات الجاهزة، لقطات من فيديوهات حقيقية. السكيل مش محصورة فيها: اطلب أي ستايل أو هوية وهي تبنيه بنفس النعومة.
-          </p>
-          <div className="mt-10 space-y-8">
-            {p.styles.map((s) => (
-              <article key={s.key} className="overflow-hidden rounded-2xl border border-line bg-white">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 pt-5 sm:px-7">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink font-display text-sm font-bold text-amber">{s.key}</span>
-                  <h3 className="font-display text-xl font-bold" dir="ltr">{s.name}</h3>
-                  <span className="text-sm text-ink-soft">{s.kind}</span>
-                </div>
-                <p className="px-5 pt-2 text-ink-soft sm:px-7">{s.use}</p>
-                {/* Wide sheet: scrolls sideways on phones so the frames stay readable */}
-                <div className="mt-4 overflow-x-auto bg-[#111]" dir="ltr">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={s.image}
-                    alt={`لقطات من فيديو بستايل ${s.name}`}
-                    loading="lazy"
-                    className="block h-[240px] w-auto max-w-none sm:h-auto sm:w-full sm:max-w-full"
-                  />
-                </div>
+      {/* The work: three reels, the documentary, then frames from the ready styles. Nothing downloads until play. */}
+      <section id="styles" className={`${wrap} scroll-mt-16 pt-16 lg:pt-28`}>
+        <div className="grid gap-8 lg:grid-cols-[1.05fr_3fr] lg:gap-10">
+          <div className="lg:pt-2">
+            <h2 className={h2}>ستايلات جاهزة، وتقدر تعمل غيرها كتير</h2>
+            <p className="mt-4 text-ink-soft">
+              دي أمثلة من الستايلات الجاهزة، لقطات من فيديوهات حقيقية. السكيل مش محصورة فيها: اطلب أي ستايل أو هوية وهي تبنيه بنفس النعومة.
+            </p>
+          </div>
+          {/* Phones: swipe sideways */}
+          <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
+            {tall.map((r) => (
+              <article key={r.src} className="rise w-[74%] shrink-0 snap-start sm:w-auto">
+                <video
+                  src={r.src}
+                  poster={r.poster}
+                  aria-label={`ريل ${r.name}`}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="block aspect-[9/16] w-full rounded-2xl bg-line object-cover"
+                />
+                <h3 className="mt-4 font-display text-lg font-semibold">{r.name}</h3>
+                <p className="text-[15px] text-ink-soft">{r.use}</p>
               </article>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* How it works */}
-      <section className="border-y border-line bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-          <h2 className="font-display text-3xl font-bold">بتشتغل إزاي؟</h2>
-          <p className="mt-3 max-w-2xl text-lg text-ink-soft">الوكيل بيشغّل السكيل على جهازك، وهي بتمشي على الخطوات دي:</p>
-          <ol className="mt-10 grid gap-8 md:grid-cols-4">
-            {steps.map(([t, d], i) => (
-              <li key={t} className="flex gap-4 md:block">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/20 font-display font-bold">
-                  {i + 1}
-                </span>
-                <div className="md:mt-4">
-                  <h3 className="font-semibold">{t}</h3>
-                  <p className="mt-1 text-ink-soft">{d}</p>
+        {wide.map((r) => (
+          <article key={r.src} className="mt-12 grid items-center gap-5 lg:mt-20 lg:grid-cols-[1fr_2fr] lg:gap-10">
+            <div className="order-2 lg:order-1">
+              <h3 className="font-display text-2xl font-semibold">{r.name}</h3>
+              <p className="mt-1 text-ink-soft">{r.kind}</p>
+              <p className="mt-3">{r.use}</p>
+              {r.note && <p className="mt-3 text-[15px] text-ink-soft">{r.note}</p>}
+            </div>
+            <video
+              src={r.src}
+              poster={r.poster}
+              aria-label={`فيديو ${r.name}`}
+              controls
+              playsInline
+              preload="none"
+              className="dolly order-1 block aspect-video w-full rounded-2xl bg-line object-cover lg:order-2"
+            />
+          </article>
+        ))}
+
+        <div className="mt-12 space-y-9 lg:mt-20">
+          {p.styles.map((s) => (
+            <article key={s.key} className="rise">
+              <h3 className="font-display text-xl font-semibold" dir="ltr">
+                <span className="block text-right">{s.key} · {s.name}</span>
+              </h3>
+              <p className="mt-1 max-w-[75ch] text-ink-soft">{s.use}</p>
+              <div className="-mx-4 mt-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:pb-2 sm:[scrollbar-color:var(--color-line)_transparent] sm:[scrollbar-width:thin] sm:px-0" tabIndex={0} role="region" aria-label={`لقطات ${s.name}`}>
+                <div className="film-row">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.image}
+                  alt={`لقطات من فيديو بستايل ${s.name}`}
+                  width={s.width}
+                  height={s.height}
+                  loading="lazy"
+                  className="h-[230px] w-auto max-w-none sm:h-[270px]"
+                />
                 </div>
-              </li>
-            ))}
-          </ol>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* What you get + price */}
-      <section id="buy" className="scroll-mt-16">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
-          <div className="grid gap-10 rounded-2xl border border-line bg-white p-6 sm:p-10 lg:grid-cols-[1.2fr_1fr]">
-            <div>
-              <h2 className="font-display text-3xl font-bold sm:text-4xl">السكيل بتعمل إيه؟</h2>
-              <ul className="mt-7 space-y-3">
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-3">
-                    <Check />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
+      {/* How it works, next to a real storyboard the skill made */}
+      <section id="how" className={`${wrap} scroll-mt-16 pt-16 lg:pt-28`}>
+        <h2 className={h2}>بتشتغل إزاي؟</h2>
+        <p className="mt-2 text-lg text-ink-soft">الوكيل بيشغّل السكيل على جهازك، وهي بتمشي على الخطوات دي:</p>
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
+          <ol className="space-y-6">
+            {steps.map(([t, d]) => (
+              <li key={t} className="rise">
+                <h3 className="font-display text-xl font-semibold text-accent">{t}</h3>
+                <p className="mt-1 text-ink-soft">{d}</p>
+              </li>
+            ))}
+          </ol>
+          <figure className="rise">
+            {/* Phones: swipe the board at a size that can be read */}
+            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:overflow-visible sm:px-0" tabIndex={0} role="region" aria-label="الستوري بورد">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/demo/studio/storyboard.jpg" alt="ستوري بورد ريل القهوة: عشر لقطات بالكلام والصور" width={1500} height={1047} loading="lazy" className="h-auto w-[640px] max-w-none rounded-2xl sm:w-full" />
             </div>
-            <div className="flex flex-col justify-between rounded-xl bg-paper p-6 sm:p-7">
-              <div>
-                <Price product={p} />
-                <h3 className="mt-7 font-semibold">جوّه السكيل</h3>
-                <ul className="mt-2 space-y-1.5 text-[15px] text-ink-soft">
-                  {p.includes.map((i) => <li key={i}>• {i}</li>)}
-                </ul>
-              </div>
-              <div className="mt-8 space-y-3">
-                <BuyButton product={p} size="lg" full />
-                <TrustLine className="text-center" />
-              </div>
-            </div>
-          </div>
+            <figcaption className="mt-3 text-[15px] text-ink-soft">الستوري بورد الحقيقي لريل القهوة، قبل المونتاج.</figcaption>
+          </figure>
+        </div>
+      </section>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            <div>
-              <h3 className="font-display text-xl font-bold">مناسبة لـ</h3>
-              <ul className="mt-3 space-y-2 text-ink-soft">
-                {p.forWho.map((r) => <li key={r}>✓ {r}</li>)}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-display text-xl font-bold">المتطلبات بالتفصيل</h3>
-              <ul className="mt-3 space-y-2 text-ink-soft">
-                {p.requirements.map((r) => <li key={r}>• {r}</li>)}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-display text-xl font-bold">بتشتغل على</h3>
-              <ul className="mt-3 space-y-2 text-ink-soft">
-                {p.runsOn.map((r) => <li key={r}>✓ {r}</li>)}
-              </ul>
-            </div>
+      {/* What you get */}
+      <section id="buy" className={`${wrap} scroll-mt-16 pt-16 lg:pt-28`}>
+        <div className="rise rounded-2xl bg-raise p-6 sm:p-10 lg:p-12">
+          <h2 className={h2}>السكيل بتعمل إيه؟</h2>
+          <ul className="mt-6 grid gap-x-12 gap-y-4 md:grid-cols-2">
+            {p.features.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          {/* Phones: the long lists fold away */}
+          <div className="mt-7 divide-y divide-line border-t border-line md:hidden">
+            {details.map(([t, items]) => (
+              <details key={t} className="group last:-mb-3">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                  {t}
+                  <span className="text-2xl font-light leading-none text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden>+</span>
+                </summary>
+                <ul className="space-y-1.5 pb-5 text-ink-soft">
+                  {items.map((n) => <li key={n}>{n}</li>)}
+                </ul>
+              </details>
+            ))}
           </div>
+          <dl className="mt-10 hidden gap-x-12 gap-y-8 border-t border-line pt-9 md:grid md:grid-cols-2">
+            {details.map(([t, items]) => (
+              <div key={t}>
+                <dt className="font-display text-lg font-semibold">{t}</dt>
+                {items.map((n) => (
+                  <dd key={n} className="mt-1.5 text-ink-soft">{n}</dd>
+                ))}
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="mx-auto max-w-3xl scroll-mt-16 px-4 pb-16 sm:px-6 lg:pb-20">
-        <h2 className="font-display text-3xl font-bold">أسئلة قبل ما تشتري</h2>
-        <div className="mt-8 divide-y divide-line border-y border-line">
+      <section id="faq" className={`${wrap} grid scroll-mt-16 gap-6 pt-20 lg:grid-cols-[1fr_2.2fr] lg:gap-12 lg:pt-28`}>
+        <h2 className={`${h2} lg:sticky lg:top-24 lg:self-start`}>أسئلة قبل ما تشتري</h2>
+        <div className="divide-y divide-line">
           {faqs.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group py-4 first:pt-1">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold hover:text-accent [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="text-2xl leading-none text-ink-soft transition-transform group-open:rotate-45" aria-hidden>
+                <span className="font-display text-2xl font-light leading-none text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden>
                   +
                 </span>
               </summary>
-              <p className="mt-3 max-w-[62ch] text-ink-soft">{f.a}</p>
+              <p className="mt-2 max-w-[62ch] text-ink-soft">{f.a}</p>
               {f.link && (
                 <a
                   href={f.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block font-semibold text-amber-deep underline underline-offset-4 hover:text-ink"
+                  className="mt-2 inline-block font-semibold text-accent underline underline-offset-4 hover:text-accent-deep"
                 >
                   {f.link.label}
                 </a>
@@ -316,55 +317,30 @@ export default function Home() {
             </details>
           ))}
         </div>
-        <div className="mt-12 flex flex-col items-center gap-4 text-center">
-          <Price product={p} size="md" />
-          <BuyButton product={p} size="lg" />
+      </section>
+
+      {/* Closing offer */}
+      <section className={`${wrap} py-16 lg:py-28`}>
+        <div className="dolly flex flex-col gap-8 rounded-2xl bg-accent p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between lg:p-14">
+          <div>
+            <h2 className={h2}>ابدأ أول ريل بالسكيل</h2>
+            <TrustLine className="mt-3 max-w-[42ch]" />
+          </div>
+          <div className="flex shrink-0 flex-col gap-6">
+            <Price product={p} />
+            <OfferTimer product={p} />
+            <BuyButton product={p} size="lg" onAccent />
+          </div>
         </div>
       </section>
 
-      {/* Mobile buy bar: the button is always one tap away */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+      {/* Phone buy bar */}
+      <BuyBar>
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-baseline gap-2" dir="ltr">
-            <p className="font-display text-2xl font-bold leading-none">${p.priceUsd}</p>
-            <p className="text-sm text-ink-soft line-through">${p.regularPriceUsd}</p>
-          </div>
-          <BuyButton product={p} label="اطلبها على واتساب" />
+          <Price product={p} size="sm" note={false} />
+          <BuyButton product={p} label="order" />
         </div>
-      </div>
+      </BuyBar>
     </>
-  );
-}
-
-function Check() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden className="mt-0.5 shrink-0">
-      <circle cx="11" cy="11" r="10" fill="var(--paper)" stroke="var(--line)" />
-      <path d="M6.5 11.2l3 3 6-6" fill="none" stroke="var(--amber-deep)" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function NeedIcon({ name }: { name: "computer" | "agent" | "node" }) {
-  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-  if (name === "computer")
-    return (
-      <svg {...common}>
-        <rect x="3" y="4" width="18" height="12" rx="2" />
-        <path d="M8 20h8M12 16v4" />
-      </svg>
-    );
-  if (name === "agent")
-    return (
-      <svg {...common}>
-        <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z" />
-        <path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" />
-      </svg>
-    );
-  return (
-    <svg {...common}>
-      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
-      <path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
-    </svg>
   );
 }

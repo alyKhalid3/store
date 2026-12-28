@@ -1,20 +1,25 @@
 import type { Product } from "@/lib/products";
-import { offer, offerEndText, readyReelMessage, whatsappLink } from "@/lib/site";
+import { Countdown } from "@/components/Countdown";
+import { getDeal } from "@/lib/deal";
+import { readyReelMessage, whatsappLink } from "@/lib/site";
 
-type Props = { product: Product; size?: "md" | "lg"; full?: boolean; label?: string };
+type Props = { product: Product; size?: "md" | "lg"; full?: boolean; label?: "short" | "order"; onAccent?: boolean };
 
-/** Opens WhatsApp with a ready order message. */
-export function BuyButton({ product, size = "md", full = false, label }: Props) {
+/** Opens WhatsApp with a ready order message, at today's price. */
+export async function BuyButton({ product, size = "md", full = false, label, onAccent = false }: Props) {
+  const deal = await getDeal(product);
+  const text = label === "short" ? `اشتري بـ ${deal.price}$` : label === "order" ? "اطلبها على واتساب" : `اطلبها بـ ${deal.price}$ على واتساب`;
   const pad = size === "lg" ? "px-7 py-4 text-[17px]" : "px-4 py-2.5 text-[15px]";
+  const color = onAccent ? "bg-raise text-accent-deep hover:bg-white" : "bg-accent text-white hover:bg-accent-deep";
   return (
     <a
-      href={whatsappLink(product.orderMessage)}
+      href={whatsappLink(deal.onSale ? product.orderMessage : product.regularOrderMessage)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl bg-ink font-semibold text-white shadow-[inset_0_-3px_0_var(--amber)] transition hover:bg-[#163a63] ${pad} ${full ? "w-full" : ""}`}
+      className={`inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-xl font-semibold transition active:translate-y-px ${color} ${pad} ${full ? "w-full" : ""}`}
     >
       <ChatIcon />
-      {label ?? `اطلبها بـ ${product.priceUsd}$ على واتساب`}
+      {text}
     </a>
   );
 }
@@ -26,7 +31,7 @@ export function ReadyReelButton() {
       href={whatsappLink(readyReelMessage)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border-2 border-ink bg-white px-7 py-4 text-[17px] font-semibold text-ink transition hover:bg-paper"
+      className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border-[1.5px] border-accent px-7 py-4 text-[17px] font-semibold text-accent-deep transition hover:bg-accent/8 active:translate-y-px"
     >
       <ChatIcon />
       اطلب ريل جاهز
@@ -34,39 +39,39 @@ export function ReadyReelButton() {
   );
 }
 
-/** "$10 (was $20)" with the offer label. */
-export function Price({ product, size = "lg" }: { product: Product; size?: "md" | "lg" }) {
-  const onSale = offer.active && product.regularPriceUsd > product.priceUsd;
-  const end = offerEndText();
+/** Today's price, with the normal one struck through and the end date while the offer runs. */
+export async function Price({ product, size = "lg", note = true }: { product: Product; size?: "sm" | "md" | "lg"; note?: boolean }) {
+  const deal = await getDeal(product);
+  const now = { sm: "text-2xl", md: "text-4xl", lg: "text-5xl" }[size];
+  const was = { sm: "text-sm", md: "text-xl", lg: "text-2xl" }[size];
   return (
     <div>
-      <div className="flex items-end gap-3">
-        <p className={`font-display font-bold leading-none ${size === "lg" ? "text-6xl" : "text-3xl"}`} dir="ltr">
-          ${product.priceUsd}
-        </p>
-        {onSale && (
-          <p
-            className={`pb-1 font-display text-ink-soft line-through decoration-2 ${size === "lg" ? "text-2xl" : "text-lg"}`}
-            dir="ltr"
-            aria-label={`بدل ${product.regularPriceUsd} دولار`}
-          >
-            ${product.regularPriceUsd}
+      <div className="flex items-end justify-end gap-3" dir="ltr">
+        {deal.onSale && (
+          <p className={`pb-1 line-through decoration-2 opacity-70 ${was}`}>
+            <span className="sr-only">بدل </span>${deal.regular}
           </p>
         )}
+        <p className={`font-bold leading-none ${now}`}>${deal.price}</p>
       </div>
-      {onSale && (
-        <p className="mt-3 inline-flex items-center rounded-full bg-amber/25 px-3 py-1 text-sm font-semibold text-amber-deep">
-          {offer.label} · خصم {Math.round((1 - product.priceUsd / product.regularPriceUsd) * 100)}٪
+      {deal.onSale && note && (
+        <p className="mt-2.5 text-[15px] font-semibold">
+          خصم {deal.percent}٪ لحد {deal.endText}
         </p>
       )}
-      {end && <p className="mt-2 text-sm text-ink-soft">{end}</p>}
     </div>
   );
 }
 
+/** Time left in the offer. Gone once it ends. */
+export async function OfferTimer({ product }: { product: Product }) {
+  const deal = await getDeal(product);
+  return deal.onSale ? <Countdown endsAt={deal.endsAt} endText={deal.endText} /> : null;
+}
+
 export function TrustLine({ className = "" }: { className?: string }) {
   return (
-    <p className={`text-sm text-ink-soft ${className}`}>
+    <p className={`text-[15px] ${className}`}>
       دفعة واحدة من غير اشتراك. بتكلمني مباشرة على واتساب، وبعد الدفع يوصلك ملف السكيل.
     </p>
   );

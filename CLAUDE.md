@@ -4,12 +4,19 @@
 Ali (freelance backend and AI-automation engineer, based in Egypt) sells **Claude skills, plugins and MCP servers** for USD through his own website. Products are delivered as a private Claude Code plugin marketplace (GitHub repo), plus license keys for paid MCP servers.
 
 ## Current setup (2026-12-15), overrides the older notes below
-- The site is **Arabic, RTL** (`<html lang="ar" dir="rtl">`), font IBM Plex Sans Arabic (OFL) loaded with `next/font/local` from `src/fonts/`.
-- **One product: the Video Editing skill** (`video-editing`), launch price **$10, regular $20**. Smooth Intro Reel was removed; `/products/*` redirects to `/`. The home page is the whole sales page (hero, styles D, E, G, H with contact sheets in `public/demo/styles/` (A, B, C and F are not shown), steps, features, FAQ, mobile buy bar).
+- The site is **Arabic, RTL** (`<html lang="ar" dir="rtl">`), font Rubik (OFL) loaded with `next/font/local` from `src/fonts/`.
+- **One product: the Video Editing skill** (`video-editing`), launch price **$10, regular $20**. Smooth Intro Reel was removed; `/products/*` redirects to `/`. The home page is the whole sales page (hero, playable videos in `public/demo/reels/` (Documentary 16:9, Velora client ad, four reels, coffee), styles D, G, H with contact sheets in `public/demo/styles/` (A, B, C, E and F are not shown), steps, features, FAQ, mobile buy bar).
 - **No checkout on the site.** Every Buy button opens WhatsApp (`wa.me/201023129345`) with a ready order message (`whatsappLink()` and `offer` in `site.ts`). Ali takes payment and sends the file in the chat. The Polar routes still exist but nothing links to them.
-- The offer has no end date yet. Set `offer.endsAt` to show "العرض حتى ...", and when it ends set `priceUsd` to `regularPriceUsd` or `offer.active = false`.
-- Hero video `public/demo/video-skill-montage.mp4` is an 18.2 s montage (360x640, 30 fps, no audio, 0.35 s crossfades) with **Arabic-only on-screen text**, cut from the approved reels of styles D, E, G and H. Never use shots with English text or the clinic reel (client footage). Poster = frame at 1.0 s.
-- Page voice: light Egyptian Arabic that Gulf readers understand, no heavy slang. Two paths after the hero: the skill ($10, same price for everyone, never show a lower EGP price) and "I make the reel" (no fixed price). WhatsApp texts: `orderMessage` in products.ts, `readyReelMessage` in site.ts.
+- **The $10 offer ends at midnight closing 31 December 2026, Egypt time** (`offer.endsAt` in `site.ts`). After that every price, button and WhatsApp message goes back to $20 by itself (`src/lib/deal.ts`, cached 1 to 5 minutes), and the countdown (`Countdown.tsx`) disappears. Never write a price as fixed text on the page; use `getDeal()`, `Price` or `BuyButton`. Do not extend the date just to keep urgency.
+- **Live visitor count** (`Here.tsx`, `/api/here`): the real number of open pages, shown from 2 up. On Vercel it needs an Upstash Redis store (`KV_REST_API_URL`, `KV_REST_API_TOKEN`); without it nothing is shown. Never show an invented number.
+- **Look (2026-12-28): light film studio.** Plaster-grey wall (`--paper #ebebe8`), ink `#1f2a26`, one accent, green `#2c6a4c`; amber only for the logo dot. Radius 16px on surfaces and videos, 12px on buttons. One typeface, Rubik (OFL, `src/fonts/Rubik-var.woff2`), content width 1200px (header and opening 1520px).
+  - Signature: a 3D film strip with Ali's own reels (`FilmHero.tsx`, `.film-*` in `globals.css`, files in `public/demo/film/`). It glides in, slows down and **stops in place**; the reels on it keep playing. Desktop is 16:9 with the text on the empty wall at the right, phones have their own 9:20 framing with the text above.
+  - Ali picked the reels. The strip stops on Velora, coffee and four reels (his request); behind them: "not made yet", dots, "not real", blue skill reel, 1000 views, laptop, library. The scene is rendered in Blender from `D:/Project/Claude Skills/hero-scene/` (`cells.py` = which reel is where, `prep.py`, `film.py`, `finish.sh`). Delete old frames in `out/` before a new render, because existing frames are skipped.
+  - Sections move with the scroll through CSS only (`.rise`, `.dolly`).
+  - Ali **rejected** a dark cinematic version (black, documentary fire footage, giant heavy headlines, large gaps). Do not go back to it. He also rejected reels hanging from a rail ("clothesline").
+  - If CSS edits do not show after `npm run build`, delete `.next` and build again (Turbopack once kept an old stylesheet).
+- Old hero video `public/demo/video-skill-montage.mp4` is an 18.8 s montage (360x640, 30 fps, no audio, 0.35 s crossfades) with **Arabic-only on-screen text**, cut from Velora, coffee, the vertical documentary, four reels, and styles H, G and D. Style E ("if you are a creator") was removed at Ali's request. Never use shots with English text or the clinic reel (client footage). Poster = frame at 2.2 s.
+- Page voice: light Egyptian Arabic that Gulf readers understand, no heavy slang. Two paths after the hero: the skill (same price for everyone, never show a lower EGP price) and "I make the reel" (no fixed price). WhatsApp texts: `orderMessage` in products.ts, `readyReelMessage` in site.ts.
 
 ## Decisions already made
 - **Payments: Polar.sh** as merchant of record. It has the lowest fees of the options that pay out to Egypt. Per Polar's fee docs checked 2026-11-21, the Starter plan is 5% + 50¢ per sale, +1.5% for non-US cards (earlier notes said 4% + 40¢), plus Stripe payout fees of about $2/month + 0.25% + $0.25 + up to 1% FX. It pays out through Stripe Connect Express to Ali's **Egyptian EGP bank account** (he has his IBAN and SWIFT). Stripe rejects Payoneer and Wise. Fallback if Stripe onboarding fails: Gumroad (pays Egyptian banks in EGP, but costs about 10% + 50¢ plus card fees).
@@ -23,7 +30,7 @@ Ali (freelance backend and AI-automation engineer, based in Egypt) sells **Claud
 ## Current state (all working)
 - Next.js 16 (App Router, Cache Components on) + TypeScript + Tailwind v4. Fonts come from @fontsource (Bricolage Grotesque, Hanken Grotesk, JetBrains Mono), imported in `layout.tsx`, **not** in CSS. Importing them in CSS breaks the Tailwind turbopack loader.
 - The checkout flow was tested end-to-end in **Polar sandbox** and works.
-- The site was redesigned to be more premium and conversion-focused. Look: "blueprint & workshop", with paper `#f3f5f7`, ink navy `#0f2a4a` and amber `#f2a93b`. The hero shows a terminal replaying a skill session.
+- The site was redesigned to be more premium and conversion-focused. Old look (replaced 2026-12-28): "blueprint & workshop", with paper `#f3f5f7`, ink navy `#0f2a4a` and amber `#f2a93b`. The hero shows a terminal replaying a skill session.
   - Conversion features: featured product, a maker section (the bundle and the 14-day guarantee were removed on 2026-11-21), objection FAQ, sticky buy panel on desktop and buy bar on mobile.
   - **No fake reviews or fake urgency.** That's a hard rule.
 
@@ -34,7 +41,7 @@ Ali (freelance backend and AI-automation engineer, based in Egypt) sells **Claud
 |---|---|
 | `src/lib/site.ts` | Brand name (**aly.build**, matches the handle on Ali's reel; logo is a wordmark with an amber dot, favicon `src/app/icon.svg`), contact email (TODO), links |
 | `src/lib/products.ts` | Catalog. `polarProductId: ""` shows "Coming soon". Each product has a real demo `video` (preferred) or terminal `demo` lines |
-| `src/components/ReelVideo.tsx` | 9:16 demo video in a phone frame, muted loop with a sound toggle |
+| `src/components/FilmHero.tsx` | Opening film strip: entrance video, then a still-standing loop, pause button, still picture under reduced motion |
 | `src/app/checkout/route.ts` | `GET /checkout?products=<id>` → Polar hosted checkout (`@polar-sh/nextjs`) |
 | `src/app/api/webhook/polar/route.ts` | `order.paid` / `order.refunded`; optional Telegram sale notification |
 | `src/app/api/license/validate/route.ts` | POST `{key}` → `{valid}` via Polar `customer-portal/license-keys/validate` |

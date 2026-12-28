@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
-/* Blueprint & workshop: cool paper, blueprint navy, tool-amber accent */
+/* Light film studio: a plaster wall, a strip of film with real reels on it, and the reels as the only strong colour.
+   One accent (green). One typeface (Rubik). Surfaces and videos use a 16px radius, buttons 12px. */
 :root {
-  --paper: #f3f5f7;
-  --white: #ffffff;
-  --ink: #0f2a4a;
-  --ink-soft: #4a5d73;
-  --line: #d6dde5;
+  --paper: #ebebe8;
+  --wall: #e6e6e4;
+  --raise: #f8f8f6;
+  --ink: #1f2a26;
+  --ink-soft: #56625d;
+  --line: #d3d5d0;
+  --accent: #2c6a4c;
+  --accent-deep: #225540;
   --amber: #f2a93b;
-  --amber-deep: #b86e0a;
-  --term: #0b1f38;
-  --term-line: #1d3a5f;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-paper: var(--paper);
-  --color-white: var(--white);
+  --color-raise: var(--raise);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
   --color-amber: var(--amber);
-  --color-amber-deep: var(--amber-deep);
-  --color-term: var(--term);
-  --color-term-line: var(--term-line);
-  --font-display: var(--font-plex-ar), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex-ar), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--paper);
 }
 
 body {
@@ -40,19 +42,134 @@ body {
   line-height: 1.75;
 }
 
-/* Blueprint grid used once, behind the hero */
-.blueprint {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 70% 80% at 70% 40%, black 30%, transparent 75%);
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
 }
 
 :focus-visible {
-  outline: 2px solid var(--amber-deep);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+
+/* ---------- The film strip ---------- */
+.film-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(to bottom, var(--wall) 85%, var(--paper));
+  /* Phones: the strip fills the lower half of an upright 9:20 picture, so leave that much room under the text */
+  padding-bottom: 104vw;
+  min-height: calc(100svh - 64px);
+}
+.film-scene {
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  bottom: 0;
+  aspect-ratio: 9 / 20;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 94%, transparent);
+}
+.film-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 640px) {
+  .film-hero {
+    min-height: 0;
+    padding-bottom: 57vw;
+  }
+  .film-scene {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (min-width: 1280px) {
+  /* The empty wall under the strip, on the right, holds the text */
+  .film-hero {
+    display: flex;
+    align-items: flex-end;
+    height: clamp(600px, 56.25vw, max(600px, 100dvh - 64px));
+    padding-bottom: 0;
+  }
+  .film-scene {
+    inset: 0;
+    aspect-ratio: auto;
+    mask-image: linear-gradient(to bottom, #000 94%, transparent);
+  }
+  .film-media {
+    object-position: 100% 0;
+  }
+}
+
+/* Frames from a style, shown on the same strip as the opening */
+.film-row {
+  --hole: linear-gradient(to right, transparent 7px, var(--paper) 7px 17px, transparent 17px);
+  width: max-content;
+  padding-block: 24px;
+  border-radius: 6px;
+  background:
+    var(--hole) 0 7px / 24px 10px repeat-x,
+    var(--hole) 0 calc(100% - 7px) / 24px 10px repeat-x,
+    #dadeda;
+}
+
+/* Sections arrive with the scroll, like a slow camera move. Browsers without scroll timelines just show them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 200px;
+    }
+    .dolly {
+      animation: dolly linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 420px;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.15;
+    transform: translateY(44px);
+  }
+}
+@keyframes dolly {
+  from {
+    transform: scale(0.84);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-text > * {
+    animation: enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .film-text > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .film-text > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
