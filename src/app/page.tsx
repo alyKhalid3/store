@@ -93,8 +93,8 @@ export default function Home() {
       {/* Opening: the offer on an empty wall, beside a film strip of real reels that glides in and stops */}
       <section id="opening" className="film-hero">
         <FilmHero />
-        <div className="mx-auto w-full max-w-[1520px] px-4 pt-7 sm:px-6 sm:pt-12 min-[1280px]:pb-[clamp(3.25rem,4.6vw,6.5rem)] min-[1280px]:pt-0">
-          <div className="film-text min-[1280px]:max-w-[29.5vw] 2xl:max-w-[30rem]">
+        <div className="pointer-events-none mx-auto w-full max-w-[1520px] px-4 pt-7 sm:px-6 sm:pt-12 min-[1280px]:pb-[clamp(3.25rem,4.6vw,6.5rem)] min-[1280px]:pt-0">
+          <div className="film-text pointer-events-auto min-[1280px]:max-w-[29.5vw] 2xl:max-w-[30rem]">
             <h1>
               <span className="block text-[clamp(2.4rem,3.7vw,3.7rem)] font-bold leading-[1.25]">ريلز احترافية،</span>
               <span className="mt-1 block text-[clamp(1.2rem,1.65vw,1.65rem)] font-medium leading-[1.5]">والذكاء الاصطناعي بيعمل المونتاج بدالك.</span>

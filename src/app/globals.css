@@ -89,6 +89,26 @@ dd {
   height: 100%;
   object-fit: cover;
 }
+/* The strip you can pull: sideways moves it, up and down still scrolls the page */
+.film-live {
+  transition: opacity 0.35s;
+  user-select: none;
+}
+.film-live canvas {
+  touch-action: pan-y;
+}
+.film-live img {
+  pointer-events: none;
+}
+.film-source {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
+}
 @media (min-width: 640px) {
   .film-hero {
     min-height: 0;
