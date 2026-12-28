@@ -1,5 +1,5 @@
 import type { Product } from "@/lib/products";
-import { offer, offerEndText, whatsappLink } from "@/lib/site";
+import { offer, offerEndText, readyReelMessage, whatsappLink } from "@/lib/site";
 
 type Props = { product: Product; size?: "md" | "lg"; full?: boolean; label?: string };
 
@@ -15,6 +15,21 @@ export function BuyButton({ product, size = "md", full = false, label }: Props) 
     >
       <ChatIcon />
       {label ?? `اطلبها بـ ${product.priceUsd}$ على واتساب`}
+    </a>
+  );
+}
+
+/** Opens WhatsApp with the "make the reel for me" message. Outlined, so the skill stays the main button. */
+export function ReadyReelButton() {
+  return (
+    <a
+      href={whatsappLink(readyReelMessage)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-xl border-2 border-ink bg-white px-7 py-4 text-[17px] font-semibold text-ink transition hover:bg-paper"
+    >
+      <ChatIcon />
+      اطلب ريل جاهز
     </a>
   );
 }

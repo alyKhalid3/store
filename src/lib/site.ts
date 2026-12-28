@@ -4,7 +4,7 @@ export const site = {
   name: "aly.build",
   tagline: "سكيلز للذكاء الاصطناعي مبنية من شغل حقيقي",
   description:
-    "سكيل المونتاج بالذكاء الاصطناعي، تشتغل مع Claude Code وCodex وAntigravity: أرسل الكليب أو الفويس أوفر، والوكيل يختار الستايل ويسوي ستوري بورد ويبني فيديو ناعم ونظيف بمؤثرات صوتية.",
+    "سكيل المونتاج بالذكاء الاصطناعي، بتشتغل مع Claude Code وCodex وAntigravity: ابعت الكليب أو الفويس أوفر، والوكيل بيختار الستايل ويعمل ستوري بورد ويبني فيديو ناعم ونظيف بمؤثرات صوتية. أو اطلب مني ريل جاهز.",
   author: "Ali Elzeary",
   // Orders are taken on WhatsApp. International format, digits only (used in wa.me links).
   whatsapp: "201023129345",
@@ -21,6 +21,9 @@ export const offer = {
   label: "سعر الإطلاق لفترة محدودة",
   endsAt: "",
 };
+
+/** Pre-filled WhatsApp text for "I make the reel for you" (Card B and the no-agent FAQ). */
+export const readyReelMessage = "السلام عليكم، عايز ريل جاهز لمشروعي";
 
 /** wa.me link with a ready message, so the visitor only has to press send. */
 export function whatsappLink(message: string) {
